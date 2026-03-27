@@ -1,11 +1,21 @@
 import {useState} from 'react'
+import { login } from './api'
 
-export default function Login ({change}) {
+export default function Login ({change, onLogin}) {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
+    
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
+        try{
+            const res = await login(email, password)
+            onLogin(res.user.name, res.token)
+        }
+        catch (err){
+            console.error(err)
+            throw err
+        }
     }
 
     return (
@@ -30,6 +40,9 @@ export default function Login ({change}) {
                 <br />
                 <br />
             </form>
+
+            
+
             <button onClick = {change}>Don't have an account? Sign in</button>
         </>
     )
