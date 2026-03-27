@@ -5,13 +5,17 @@ export default function Signup({change}) {
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
-    const [favTeam, setFavTeam] = useState("")
+    const [favorite_team, setFavTeam] = useState("")
     const [message, setMessage] = useState("")
 
     async function handleSubmit(e){
         e.preventDefault()
         try{
-            const res = await handleSignUp(name, email, password, favTeam)
+            const res = await handleSignUp(name, email, password, favorite_team)
+            setName("")
+            setEmail("")
+            setPassword("")
+            setFavTeam("")
             setMessage(res.msg)
         }
         catch (err){
@@ -53,7 +57,7 @@ export default function Signup({change}) {
                 <label htmlFor="team">Enter your Favorite Sports Team: </label>
                 <input type="text" 
                 id="team"
-                value={favTeam}
+                value={favorite_team}
                 onChange={(e) => setFavTeam(e.target.value)}
                 />
 
